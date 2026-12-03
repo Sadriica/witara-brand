@@ -1,0 +1,6 @@
+---
+// Organization JSON-LD. Use on the corporate site; products embed
+// partOfWitara() inside their own SoftwareApplication instead.
+import { organizationJsonLd } from '../lib/org'
+---
+<script is:inline type="application/ld+json" set:html={JSON.stringify(organizationJsonLd())} />

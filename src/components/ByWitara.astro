@@ -1,0 +1,23 @@
+---
+// The family signature for a footer: the wordmark linking to witara.site and,
+// when a product is given, the line "<Product> v<version> · by Witara".
+// Renders a fragment (link + optional span) so it drops into the site's own
+// flex footer without adding a wrapper.
+import WitaraMark from './WitaraMark.astro'
+import { WITARA } from '../lib/org'
+
+interface Props {
+  product?: string
+  version?: string
+  /** Where the wordmark links. Default is the company site. */
+  href?: string
+  variant?: 'light' | 'dark'
+}
+const { product, version, href = WITARA.url, variant = 'light' } = Astro.props
+const line = product ? `${product}${version ? ` v${version}` : ''} · by ${WITARA.name}` : undefined
+const external = /^https?:\/\//.test(href)
+---
+<a href={href} aria-label={WITARA.name} rel={external ? 'noopener' : undefined}>
+  <WitaraMark variant={variant} title={WITARA.name} />
+</a>
+{line && <span>{line}</span>}

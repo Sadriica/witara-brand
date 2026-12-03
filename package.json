@@ -1,0 +1,24 @@
+{
+  "name": "@witara/brand",
+  "version": "0.1.0",
+  "description": "Shared Witara brand pieces for Astro sites: tokens, wordmark, signature, organization metadata.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["astro-component", "astro", "witara", "brand"],
+  "files": ["src", "assets", "README.md", "LICENSE"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./a11y.css": "./src/styles/a11y.css",
+    "./WitaraMark.astro": "./src/components/WitaraMark.astro",
+    "./ByWitara.astro": "./src/components/ByWitara.astro",
+    "./OrgJsonLd.astro": "./src/components/OrgJsonLd.astro",
+    "./SeoHead.astro": "./src/components/SeoHead.astro",
+    "./SkipLink.astro": "./src/components/SkipLink.astro",
+    "./Bi.astro": "./src/components/Bi.astro",
+    "./assets/*": "./assets/*"
+  },
+  "peerDependencies": {
+    "astro": ">=5"
+  }
+}

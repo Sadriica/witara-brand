@@ -1,0 +1,42 @@
+---
+// Canonical, x-default hreflang, Open Graph and Twitter tags for the sites
+// that switch language client-side on a single URL (es and en share a URL, so
+// only x-default is declared; two alternates pointing at one URL would be a
+// spam signal). Render inside <head>.
+interface Props {
+  title: string
+  description: string
+  siteUrl: string
+  path?: string
+  ogImage?: string
+  ogImageAlt?: string
+  themeColor?: string
+}
+const {
+  title,
+  description,
+  siteUrl,
+  path = '/',
+  ogImage = '/og/home.png',
+  ogImageAlt,
+  themeColor,
+} = Astro.props
+const canonical = new URL(path, siteUrl).toString()
+const image = new URL(ogImage, siteUrl).toString()
+---
+<link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+{themeColor && <meta name="theme-color" content={themeColor} />}
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+{ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+{ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}

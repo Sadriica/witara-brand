@@ -1,0 +1,18 @@
+/* Witara core tokens. Prefixed with --witara- so they never collide with a
+   product's own palette (--cx-, --lh-, --al-). A site that wants the short
+   names aliases them: --carbon: var(--witara-carbon). Products keep their own
+   palette and only use these for the "by Witara" signature. */
+:root {
+  --witara-carbon: #16110e;
+  --witara-carbon-soft: #4a4036;
+  --witara-paper: #f4eee0;
+  --witara-paper-warm: #ede5d3;
+  --witara-accent: #a3937d;
+  /* Accent for small text on paper: --witara-accent only reaches about 2.5:1
+     there; this one passes AA (5.33:1 on paper, 4.92:1 on paper-warm). */
+  --witara-accent-ink: #6a6051;
+
+  /* Wordmark colors: light for dark grounds, dark for light grounds. */
+  --witara-mark-light: #ede8de;
+  --witara-mark-dark: #1a1a18;
+}
