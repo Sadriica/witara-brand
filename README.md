@@ -71,3 +71,7 @@ changes to a component's props or to a token name bump the major version.
 Code is MIT, see `LICENSE`. The Witara name and wordmark are trademarks of
 Witara: the license covers the code, not a right to use the marks to imply
 affiliation.
+
+## Trademark
+
+The code is MIT licensed. The Witara name and the wordmark in `assets/` are not licensed for use by others; see `LICENSE`.
